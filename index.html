@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>តេស្តវាស់ស្ទង់សមត្ថភាព៖ Advanced Excel Best Practices with AI Tool (១៧ ពិន្ទុ)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kantumruy Pro & Battambang & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Kantumruy+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Kantumruy Pro"', '"Battambang"', 'sans-serif'],
+                        heading: ['"Battambang"', '"Kantumruy Pro"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#102A43',
+                            900: '#0A192F',
+                            950: '#06101E',
+                        },
+                        emerald: {
+                            500: '#10B981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', 'Battambang', sans-serif;
+            background-color: #F1F5F9;
+            color: #1E293B;
+            scroll-behavior: smooth;
+        }
+        .khmer-title {
+            font-family: 'Battambang', 'Kantumruy Pro', sans-serif;
+            line-height: 1.5;
+        }
+        .code-pill {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #E2E8F0;
+            color: #0F172A;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 0.88em;
+            font-weight: 600;
+            display: inline-block;
+            direction: ltr;
+        }
+        /* Custom Radio Styling */
+        .option-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-card:hover:not(.disabled-option) {
+            transform: translateY(-1px);
+            border-color: #10B981;
+            background-color: #ECFDF5;
+        }
+        .option-selected {
+            border-color: #059669 !important;
+            background-color: #ECFDF5 !important;
+            box-shadow: 0 4px 12px -2px rgba(16, 185, 129, 0.15);
+        }
+        .option-selected .option-badge {
+            background-color: #059669;
+            color: #FFFFFF;
+            border-color: #059669;
+        }
+        /* Review states */
+        .review-correct {
+            border-color: #10B981 !important;
+            background-color: #D1FAE5 !important;
+        }
+        .review-wrong {
+            border-color: #EF4444 !important;
+            background-color: #FEE2E2 !important;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Sticky Main Header & Progress Bar -->
+    <header class="sticky top-0 z-40 bg-navy-900 text-white shadow-xl border-b-4 border-gold-500">
+        <div class="max-w-5xl mx-auto px-4 py-3.5 sm:py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <!-- Brand & Title -->
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex flex-col items-center justify-center shrink-0 shadow-lg border border-emerald-400/30">
+                        <span class="font-bold text-white text-sm sm:text-base tracking-tight leading-none">M-IT</span>
+                        <span class="text-[9px] text-gold-300 font-semibold tracking-widest mt-0.5">EXCEL</span>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="text-xs font-bold tracking-wider uppercase text-gold-400">MASTER-IT Professional Skill Training</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                                ១០០% (១៧ សំណួរ)
+                            </span>
+                        </div>
+                        <h1 class="khmer-title text-base sm:text-xl font-bold text-white">
+                            តេស្តវាស់ស្ទង់សមត្ថភាព៖ Advanced Excel Best Practices with AI Tool (១០០%) By Teacher Hak Chhayhong
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Timer & Live Counter -->
+                <div class="flex items-center justify-between md:justify-end gap-3 bg-navy-950/70 px-3.5 py-2 rounded-xl border border-slate-700/70">
+                    <div class="flex items-center gap-2">
+                        <div class="p-1.5 rounded-lg bg-gold-500/20 text-gold-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-slate-400 uppercase">រយៈពេលនៅសល់</div>
+                            <div id="timerDisplay" class="font-mono font-bold text-base sm:text-lg text-gold-400 leading-none">45:00</div>
+                        </div>
+                    </div>
+                    <div class="h-8 w-px bg-slate-700"></div>
+                    <div>
+                        <div class="text-[10px] text-slate-400 uppercase">បានឆ្លើយ</div>
+                        <div class="font-bold text-base sm:text-lg text-emerald-400 leading-none">
+                            <span id="answeredCount">0</span><span class="text-slate-400 text-sm">/17</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Progress Bar -->
+            <div class="mt-3">
+                <div class="w-full bg-navy-950 rounded-full h-2 overflow-hidden border border-slate-800">
+                    <div id="progressBar" class="bg-gradient-to-r from-emerald-500 via-emerald-400 to-gold-400 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+
+        <!-- Custom Notification / Toast Banner -->
+        <div id="alertBanner" class="hidden rounded-xl p-4 border shadow-md transition-all flex items-start gap-3">
+            <div id="alertIcon" class="shrink-0 mt-0.5"></div>
+            <div class="flex-1 text-sm" id="alertMessage"></div>
+            <button type="button" onclick="hideAlert()" class="text-slate-400 hover:text-slate-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <!-- Student Information Card -->
+        <section id="studentInfoSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-navy-900 to-navy-800 px-5 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5 text-white">
+                    <span class="w-7 h-7 rounded-lg bg-gold-500 text-navy-950 font-bold flex items-center justify-center text-sm">១</span>
+                    <h2 class="khmer-title font-bold text-base sm:text-lg">ព័ត៌មានសិក្ខាកាម (Student Information)</h2>
+                </div>
+                <span class="text-xs text-emerald-300 bg-emerald-950/60 px-2.5 py-1 rounded-md border border-emerald-700/50">* តម្រូវឱ្យបំពេញ</span>
+            </div>
+
+            <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <!-- Full Name -->
+                <div>
+                    <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        ឈ្មោះពេញ (Full Name) <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="studentName" placeholder="ឧទាហរណ៍៖ សុខ វិសាល" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition text-slate-800 bg-slate-50/50 focus:bg-white">
+                </div>
+
+                <!-- Gender -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        ភេទ (Gender) <span class="text-red-500">*</span>
+                    </label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="gender" value="ប្រុស" class="peer sr-only">
+                            <div class="text-center py-2.5 px-4 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-700 font-medium peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 peer-checked:font-bold transition">
+                                ប្រុស (Male)
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="gender" value="ស្រី" class="peer sr-only">
+                            <div class="text-center py-2.5 px-4 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-700 font-medium peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 peer-checked:font-bold transition">
+                                ស្រី (Female)
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Shift / Class -->
+                <div>
+                    <label for="studentShift" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        វេនសិក្សា / ក្រុម (Shift/Class) <span class="text-red-500">*</span>
+                    </label>
+                    <select id="studentShift" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition text-slate-800 bg-slate-50/50 focus:bg-white">
+                        <option value="">-- សូមជ្រើសរើសវេនសិក្សា --</option>
+                        <option value="វេនព្រឹក">វេនព្រឹក (Morning Shift)</option>
+                        <option value="វេនរសៀល">វេនរសៀល (Afternoon Shift)</option>
+                        <option value="វេនយប់">វេនយប់ (Evening Shift)</option>
+                        <option value="ចុងសប្តាហ៍">ចុងសប្តាហ៍ (Weekend Shift)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Summary Card (Hidden until Submitted) -->
+        <section id="resultSection" class="hidden bg-white rounded-2xl shadow-lg border-2 border-emerald-500 overflow-hidden">
+            <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-emerald-900 p-6 sm:p-8 text-white text-center relative overflow-hidden">
+                <div class="relative z-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-300 text-xs font-bold uppercase tracking-wider mb-3">
+                        លទ្ធផលតេស្តផ្លូវការ • MASTER-IT CAMBODIA
+                    </span>
+                    <h2 id="resStudentName" class="khmer-title text-2xl sm:text-3xl font-bold text-white mb-1">ឈ្មោះសិក្ខាកាម</h2>
+                    <p id="resStudentMeta" class="text-slate-300 text-sm mb-6">វេនសិក្សា • លេខសម្គាល់</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-gold-400/40 shadow-inner">
+                            <div class="text-xs text-slate-300 mb-1">លទ្ធផលពិន្ទុ (Final Score)</div>
+                            <div id="resPercentage" class="text-3xl sm:text-4xl font-extrabold text-gold-400 leading-tight">0%</div>
+                            <div id="resScore" class="text-xs sm:text-sm font-semibold text-emerald-300 mt-1">(0 / 30 ពិន្ទុ)</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/15 flex flex-col justify-center">
+                            <div class="text-xs text-slate-300 mb-1">និទ្ទេស (Grade)</div>
+                            <div id="resGrade" class="text-xl sm:text-2xl font-bold text-white mt-0.5">-</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/15 flex flex-col justify-center">
+                            <div class="text-xs text-slate-300 mb-1">រយៈពេលធ្វើតេស្ត</div>
+                            <div id="resTimeTaken" class="text-lg sm:text-xl font-bold text-slate-100 mt-0.5 font-mono">00:00</div>
+                        </div>
+                    </div>
+
+                    <!-- Google Sheets Sync Status Badge -->
+                    <div class="mt-6 flex justify-center">
+                        <div id="syncBadge" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-900/80 border border-slate-700 text-slate-200">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            <span>កំពុងពិនិត្យការបញ្ជូនទិន្នន័យ...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-6 bg-slate-50 flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onclick="scrollToReview()" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition shadow flex items-center gap-2">
+                    <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    <span>ពិនិត្យចម្លើយលម្អិត (Review Answers)</span>
+                </button>
+                <button type="button" onclick="confirmResetQuiz()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    <span>ធ្វើតេស្តម្តងទៀត (Retake Quiz)</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Unified Quiz Section Header -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shrink-0">២</span>
+                <div>
+                    <h2 class="khmer-title font-bold text-slate-800 text-base sm:text-lg">សំណួរពហុជម្រើសទាំង ១៧ (មេរៀនទី ១ ដល់ទី ៣ • សរុប ១០០%)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">សូមជ្រើសរើសចម្លើយដែលត្រឹមត្រូវបំផុតតែមួយគត់សម្រាប់សំណួរនីមួយៗ (Q1 – Q17)</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-center">
+                <span class="px-3 py-1.5 rounded-xl bg-navy-900/5 text-navy-900 border border-navy-900/15 font-bold text-xs">
+                    ១៧ សំណួរ = ១០០%
+                </span>
+            </div>
+        </div>
+
+        <!-- Questions Container -->
+        <div id="questionsContainer" class="space-y-5">
+            <!-- Questions will be dynamically rendered here by JS -->
+        </div>
+
+        <!-- Bottom Submit Bar -->
+        <div id="submitContainer" class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <p class="font-bold text-slate-800 text-sm sm:text-base">រួចរាល់សម្រាប់ការបញ្ជូនចម្លើយហើយឬនៅ?</p>
+                <p id="unansweredHint" class="text-xs sm:text-sm text-slate-500 mt-0.5">សូមពិនិត្យព័ត៌មានសិក្ខាកាម និងចម្លើយទាំង ១៧ សំណួរមុនពេលបញ្ជូន។</p>
+            </div>
+            <button type="button" id="submitBtn" onclick="submitQuiz()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold text-base shadow-lg shadow-emerald-600/25 transition transform active:scale-95 flex items-center justify-center gap-2.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span id="submitBtnText">បញ្ជូនចម្លើយ (Submit Quiz)</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-6 border-t border-slate-800 mt-10">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-white">MASTER-IT Professional Skill Training</span>
+                <span>•</span>
+                <span>Phnom Penh, Cambodia</span>
+            </div>
+            <div>
+                វគ្គសិក្សា៖ <span class="text-gold-400 font-medium">Advanced Excel Best Practices with AI Tool</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Apps Script Code Guide & Confirmations -->
+    <div id="customModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+            <div class="bg-navy-900 px-5 py-4 flex items-center justify-between text-white">
+                <h3 id="modalTitle" class="font-bold text-base">ចំណងជើង</h3>
+                <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="modalBody" class="p-5 text-sm text-slate-700 max-h-[75vh] overflow-y-auto space-y-3">
+            </div>
+            <div id="modalFooter" class="bg-slate-50 px-5 py-3.5 border-t border-slate-200 flex justify-end gap-2.5">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 0. GOOGLE APPS SCRIPT WEB APP URL (Hidden from UI)
+        // =========================================================================
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwAe1wBJp_gFUq0fd4iiipEKb4H8Jbvy0wfb4AAgicd58bX9HghzTawu4aS4jWvOEtw/exec";
+
+        // =========================================================================
+        // 1. QUESTION BANK (All 30 Questions from MASTER-IT Textbook Lessons 1-6)
+        // =========================================================================
+        const quizQuestions = [
+            // --- LESSON 1 ---
+            {
+                id: 1,
+                lesson: 1,
+                lessonTitle: "មេរៀនទី ១៖ Excel Workspace & AI Prompting",
+                question: "តើ Worksheet មួយក្នុងកម្មវិធី Microsoft Excel មានចំនួន Row (ជួរដេក) និង Column (ជួរឈរ) សរុបប៉ុន្មាន?",
+                options: [
+                    "1,048,576 Rows និង 16,384 Columns",
+                    "65,536 Rows និង 256 Columns",
+                    "1,048,576 Rows និង 1,024 Columns",
+                    "500,000 Rows និង 16,384 Columns"
+                ],
+                correct: 0
+            },
+            {
+                id: 2,
+                lesson: 1,
+                lessonTitle: "មេរៀនទី ១៖ Excel Workspace & AI Prompting",
+                question: "តើផ្នែកណានៃផ្ទាំងកម្មវិធី Excel ដែលប្រើសម្រាប់បង្ហាញឈ្មោះ ឬទីតាំងរបស់ Cell ដែលកំពុង Select (ឧទាហរណ៍ E6)?",
+                options: [
+                    "Formula Bar",
+                    "Name Box",
+                    "Title Bar",
+                    "Status Bar"
+                ],
+                correct: 1
+            },
+            {
+                id: 3,
+                lesson: 1,
+                lessonTitle: "មេរៀនទី ១៖ Excel Workspace & AI Prompting",
+                question: "ប្រសិនបើអ្នកកំណត់ Custom Number Format ជា `\"Stu\"000` ហើយវាយលេខ `6` ចូលក្នុង Cell តើវានឹងបង្ហាញលទ្ធផលយ៉ាងដូចម្តេច?",
+                options: [
+                    "Stu6",
+                    "Stu006",
+                    "006Stu",
+                    "\"Stu\"006"
+                ],
+                correct: 1
+            },
+            {
+                id: 4,
+                lesson: 1,
+                lessonTitle: "មេរៀនទី ១៖ Excel Workspace & AI Prompting",
+                question: "តើការកំណត់ទម្រង់ទិន្នន័យជា Accounting ខុសពី Currency ត្រង់ចំណុចណាខ្លះ?",
+                options: [
+                    "និមិត្តសញ្ញារូបិយប័ណ្ណនៅខាងឆ្វេងនៃ Cell ហើយតម្លៃសូន្យបង្ហាញជាសញ្ញាដក (-)",
+                    "និមិត្តសញ្ញានៅជាប់លេខជានិច្ច ហើយតម្លៃសូន្យបង្ហាញជា 0.00",
+                    "មិនអាចប្រើជាមួយលេខអវិជ្ជមានបានទេ",
+                    "ប្រើបានតែជាមួយរូបិយប័ណ្ណដុល្លារប៉ុណ្ណោះ"
+                ],
+                correct: 0
+            },
+            {
+                id: 5,
+                lesson: 1,
+                lessonTitle: "មេរៀនទី ១៖ Excel Workspace & AI Prompting",
+                question: "នៅពេលសរសេរ Prompt ទៅកាន់ AI (ChatGPT, Gemini, Claude) ឱ្យមានប្រសិទ្ធភាពខ្ពស់ តើធាតុផ្សំសំខាន់ៗទាំង ៥ ដែលគួរបញ្ជាក់មានអ្វីខ្លះ?",
+                options: [
+                    "តួនាទី, ភារកិច្ច, ទិន្នន័យ, លក្ខខណ្ឌ, និង លទ្ធផល",
+                    "ឈ្មោះឯកសារ, ពណ៌, ពុម្ពអក្សរ, ទំហំក្រដាស, និង កាលបរិច្ឆេទ",
+                    "ពាក្យសម្ងាត់, អ៊ីមែល, លេខទូរស័ព្ទ, អាសយដ្ឋាន, និង តួនាទី",
+                    "រូបមន្ត, ក្រាហ្វិក, តារាង, ពណ៌, និង លេខសម្គាល់"
+                ],
+                correct: 0
+            },
+            {
+                id: 6,
+                lesson: 1,
+                lessonTitle: "មេរៀនទី ១៖ Excel Workspace & AI Prompting",
+                question: "ដើម្បីការពារសុវត្ថិភាពទិន្នន័យនៅពេលប្រើប្រាស់ AI ជាមួយ Excel តើអ្នកប្រើប្រាស់គួរធ្វើអ្វី?",
+                options: [
+                    "បិទបាំងព័ត៌មានសម្ងាត់ និងផ្ទៀងផ្ទាត់រូបមន្ត/លទ្ធផលឡើងវិញមុនយកទៅប្រើ",
+                    "បញ្ចូលព័ត៌មានសម្ងាត់ទាំងអស់ដើម្បីឱ្យ AI វិភាគបានលឿន",
+                    "ជឿជាក់លើចម្លើយរបស់ AI ១០០% ដោយមិនបាច់ពិនិត្យ",
+                    "រក្សាទុកពាក្យសម្ងាត់ធនាគារក្នុង Excel រួចឱ្យ AI រៀបចំ"
+                ],
+                correct: 0
+            },
+
+            // --- LESSON 2 ---
+            {
+                id: 7,
+                lesson: 2,
+                lessonTitle: "មេរៀនទី ២៖ Essential Math, Text & Date Functions",
+                question: "តើរូបមន្ត `=COUNT(A1:A5)` និង `=COUNTA(A1:A5)` ខុសគ្នាយ៉ាងដូចម្តេច?",
+                options: [
+                    "COUNT រាប់តែ Cell ជាលេខ/កាលបរិច្ឆេទ ចំណែក COUNTA រាប់ទាំងលេខ និងអក្សរ",
+                    "COUNT រាប់តែអក្សរ ចំណែក COUNTA រាប់តែលេខ",
+                    "COUNT រាប់ Cell ទទេ ចំណែក COUNTA រាប់ Cell មានពណ៌",
+                    "រូបមន្តទាំងពីរមានតួនាទីដូចគ្នាទាំងស្រុង"
+                ],
+                correct: 0
+            },
+            {
+                id: 8,
+                lesson: 2,
+                lessonTitle: "មេរៀនទី ២៖ Essential Math, Text & Date Functions",
+                question: "ប្រសិនបើ Cell A1 មានតម្លៃ `112.125` តើរូបមន្ត `=ROUND(A1, -1)` នឹងផ្តល់លទ្ធផលស្មើប៉ុន្មាន?",
+                options: [
+                    "112.1",
+                    "110",
+                    "100",
+                    "112"
+                ],
+                correct: 1
+            },
+            {
+                id: 9,
+                lesson: 2,
+                lessonTitle: "មេរៀនទី ២៖ Essential Math, Text & Date Functions",
+                question: "តើរូបមន្តណាដែលប្រើសម្រាប់គណនារកសំណល់នៃប្រមាណវិធីចែក?",
+                options: [
+                    "=INT(number)",
+                    "=MOD(number, divisor)",
+                    "=PRODUCT(number1, number2)",
+                    "=POWER(number, power)"
+                ],
+                correct: 1
+            },
+            {
+                id: 10,
+                lesson: 2,
+                lessonTitle: "មេរៀនទី ២៖ Essential Math, Text & Date Functions",
+                question: "តើរូបមន្ត `=TEXTJOIN(\" \", TRUE, A2, B2, C2)` មានតួនាទីធ្វើអ្វី?",
+                options: [
+                    "ភ្ជាប់អក្សរពី Cell ច្រើនដោយដកឃ្លា និងរំលង Cell ទទេ",
+                    "បំបែកអក្សរចេញពី Cell មួយទៅជាច្រើនជួរឈរ",
+                    "ប្តូរអក្សរតូចទៅជាអក្សរធំទាំងអស់",
+                    "កំណត់ទម្រង់កាលបរិច្ឆេទជាអក្សរ"
+                ],
+                correct: 0
+            },
+            {
+                id: 11,
+                lesson: 2,
+                lessonTitle: "មេរៀនទី ២៖ Essential Math, Text & Date Functions",
+                question: "ដើម្បីរកថ្ងៃចុងក្រោយនៃខែ (End of Month) បន្ទាប់ពីថ្ងៃចាប់ផ្តើមក្នុង Cell A2 ចំនួន ៣ ខែ តើត្រូវសរសេររូបមន្តយ៉ាងដូចម្តេច?",
+                options: [
+                    "=EDATE(A2, 3)",
+                    "=EOMONTH(A2, 3)",
+                    "=WORKDAY(A2, 3)",
+                    "=DAYS360(A2, 3)"
+                ],
+                correct: 1
+            },
+            {
+                id: 12,
+                lesson: 2,
+                lessonTitle: "មេរៀនទី ២៖ Essential Math, Text & Date Functions",
+                question: "តើរូបមន្ត `=DATEDIF(A2, B2, \"YM\")` ប្រើសម្រាប់គណនាអ្វី?",
+                options: [
+                    "រាប់ចំនួនខែសរុបទាំងអស់ពីថ្ងៃចាប់ផ្តើមដល់ថ្ងៃបញ្ចប់",
+                    "រាប់ចំនួនខែដែលនៅសល់បន្ទាប់ពីកាត់ចំនួនឆ្នាំពេញចេញ",
+                    "រាប់ចំនួនឆ្នាំសរុបរវាងកាលបរិច្ឆេទទាំងពីរ",
+                    "រាប់ចំនួនថ្ងៃធ្វើការដោយមិនគិតថ្ងៃសៅរ៍-អាទិត្យ"
+                ],
+                correct: 1
+            },
+            {
+                id: 13,
+                lesson: 2,
+                lessonTitle: "មេរៀនទី ២៖ Essential Math, Text & Date Functions",
+                question: "តើរូបមន្តណាដែលប្រើសម្រាប់គណនាថ្ងៃបញ្ចប់ការងារដោយមិនគិតថ្ងៃឈប់សម្រាកចុងសប្តាហ៍ (សៅរ៍-អាទិត្យ) និងថ្ងៃបុណ្យ?",
+                options: [
+                    "=NETWORKDAYS(Start_date, End_date, [Holiday])",
+                    "=WORKDAY(Start_date, Days, [Holiday])",
+                    "=DAYS(End_date, Start_date)",
+                    "=TODAY()"
+                ],
+                correct: 1
+            },
+
+            // --- LESSON 3 ---
+            {
+                id: 14,
+                lesson: 3,
+                lessonTitle: "មេរៀនទី ៣៖ Lookup, Logical & AI Formula Optimization",
+                question: "នៅក្នុងរូបមន្ត `=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])` ប្រសិនបើចង់ស្វែងរកតម្លៃឱ្យដូចគ្នាបេះបិទ (Exact Match) តើត្រង់ `range_lookup` ត្រូវដាក់អ្វី?",
+                options: [
+                    "TRUE ឬ 1",
+                    "FALSE ឬ 0",
+                    "-1",
+                    "\"EXACT\""
+                ],
+                correct: 1
+            },
+            {
+                id: 15,
+                lesson: 3,
+                lessonTitle: "មេរៀនទី ៣៖ Lookup, Logical & AI Formula Optimization",
+                question: "ហេតុអ្វីបានជាការប្រើប្រាស់ `INDEX` រួមជាមួយ `MATCH` មានភាពបត់បែនជាង `VLOOKUP`?",
+                options: [
+                    "អាចស្វែងរកទិន្នន័យពីស្តាំទៅឆ្វេងបាន និងមិនរង្គើពេលបន្ថែម/លុប Column",
+                    "មិនចាំបាច់មានតារាងទិន្នន័យក៏អាចរកឃើញដែរ",
+                    "អាចគណនាផលបូកដោយស្វ័យប្រវត្តិ",
+                    "ប្រើបានតែជាមួយទិន្នន័យជាលេខប៉ុណ្ណោះ"
+                ],
+                correct: 0
+            },
+            {
+                id: 16,
+                lesson: 3,
+                lessonTitle: "មេរៀនទី ៣៖ Lookup, Logical & AI Formula Optimization",
+                question: "តើរូបមន្ត `=IFERROR(value, value_if_error)` មានតួនាទីសំខាន់អ្វី?",
+                options: [
+                    "ចាប់កំហុស (Error) ដូចជា #DIV/0! ឬ #N/A ហើយបង្ហាញតម្លៃជំនួសតាមការកំណត់",
+                    "លុបទិន្នន័យដែលមានកំហុសចេញពី Sheet ដោយស្វ័យប្រវត្តិ",
+                    "ផ្ទៀងផ្ទាត់លក្ខខណ្ឌពិត ឬមិនពិតច្រើនលក្ខខណ្ឌ",
+                    "ប្តូរពណ៌ Cell នៅពេលមានកំហុស"
+                ],
+                correct: 0
+            },
+            {
+                id: 17,
+                lesson: 3,
+                lessonTitle: "មេរៀនទី ៣៖ Lookup, Logical & AI Formula Optimization",
+                question: "តើរូបមន្ត `=IF(AND(D11>=85, E11>=95), \"Outstanding\", \"Normal\")` នឹងបង្ហាញពាក្យ \"Outstanding\" នៅពេលណា?",
+                options: [
+                    "នៅពេលលក្ខខណ្ឌណាមួយពិត",
+                    "នៅពេលលក្ខខណ្ឌទាំងពីរ (D11>=85 និង E11>=95) ពិតទាំងអស់",
+                    "នៅពេលលក្ខខណ្ឌទាំងពីរមិនពិត",
+                    "នៅពេល D11 តិចជាង 85"
+                ],
+                correct: 1
+            }
+        ];
+
+        // =========================================================================
+        // 2. STATE MANAGEMENT
+        // =========================================================================
+        const TOTAL_TIME_SECONDS = 45 * 60; // 45 minutes
+
+        let userAnswers = {}; // { questionId: optionIndex }
+        let isSubmitted = false;
+        let timeRemaining = TOTAL_TIME_SECONDS;
+        let timerInterval = null;
+        let startTimeStamp = Date.now();
+
+        const optionLetters = ['A', 'B', 'C', 'D'];
+
+        // =========================================================================
+        // 3. INITIALIZATION
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuestions();
+            startTimer();
+        });
+
+        function formatTextWithCode(text) {
+            // Converts backtick-wrapped formulas/code into styled spans
+            return text.replace(/`([^`]+)`/g, '<span class="code-pill">$1</span>');
+        }
+
+        // =========================================================================
+        // 4. RENDER UNIFIED QUESTIONS & INTERACTION (Q1 - Q17)
+        // =========================================================================
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            quizQuestions.forEach((q) => {
+                const card = document.createElement('div');
+                card.id = `question-card-${q.id}`;
+                card.className = 'bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 transition-all';
+
+                const userChoice = userAnswers[q.id];
+                const isCorrect = userChoice === q.correct;
+
+                // Review status badge if submitted
+                let reviewStatusHtml = '';
+                if (isSubmitted) {
+                    if (userChoice === undefined) {
+                        reviewStatusHtml = `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">មិនបានឆ្លើយ (0%)</span>`;
+                    } else if (isCorrect) {
+                        reviewStatusHtml = `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">✓ ត្រឹមត្រូវ</span>`;
+                    } else {
+                        reviewStatusHtml = `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-red-100 text-red-800 border border-red-300">✕ មិនត្រឹមត្រូវ</span>`;
+                    }
+                }
+
+                let optionsHtml = '';
+                q.options.forEach((optText, idx) => {
+                    const letter = optionLetters[idx];
+                    const isSelected = userChoice === idx;
+                    let extraClasses = '';
+                    let badgeClasses = 'bg-slate-100 text-slate-700 border-slate-300';
+                    let indicatorIcon = '';
+
+                    if (!isSubmitted) {
+                        if (isSelected) {
+                            extraClasses = 'option-selected';
+                            badgeClasses = 'bg-emerald-600 text-white border-emerald-600';
+                        }
+                    } else {
+                        extraClasses = 'disabled-option cursor-default';
+                        if (idx === q.correct) {
+                            extraClasses += ' review-correct';
+                            badgeClasses = 'bg-emerald-600 text-white border-emerald-600';
+                            indicatorIcon = `<span class="ml-auto text-xs font-bold text-emerald-800 bg-emerald-200/80 px-2 py-0.5 rounded shrink-0">ចម្លើយត្រឹមត្រូវ</span>`;
+                        } else if (isSelected && idx !== q.correct) {
+                            extraClasses += ' review-wrong';
+                            badgeClasses = 'bg-red-600 text-white border-red-600';
+                            indicatorIcon = `<span class="ml-auto text-xs font-bold text-red-800 bg-red-200/80 px-2 py-0.5 rounded shrink-0">ចម្លើយរបស់អ្នក</span>`;
+                        }
+                    }
+
+                    optionsHtml += `
+                        <button type="button" 
+                            ${isSubmitted ? 'disabled' : `onclick="selectOption(${q.id}, ${idx})"`}
+                            class="option-card w-full text-left p-3.5 sm:p-4 rounded-xl border border-slate-200 bg-slate-50/40 flex items-start sm:items-center gap-3.5 ${extraClasses}">
+                            <span class="option-badge w-8 h-8 rounded-lg border font-bold text-sm flex items-center justify-center shrink-0 transition ${badgeClasses}">
+                                ${letter}
+                            </span>
+                            <span class="text-sm sm:text-base text-slate-800 leading-relaxed flex-1">
+                                ${formatTextWithCode(optText)}
+                            </span>
+                            ${indicatorIcon}
+                        </button>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <div class="flex items-start gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-white font-bold text-xs sm:text-sm shrink-0 mt-0.5">
+                                សំណួរទី ${q.id}
+                            </span>
+                            <h3 class="khmer-title font-bold text-slate-900 text-base sm:text-lg leading-relaxed">
+                                ${formatTextWithCode(q.question)}
+                            </h3>
+                        </div>
+                        <div class="shrink-0">${reviewStatusHtml}</div>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2.5 pl-0 sm:pl-2">
+                        ${optionsHtml}
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function selectOption(questionId, optionIndex) {
+            if (isSubmitted) return;
+            userAnswers[questionId] = optionIndex;
+            updateProgress();
+            renderQuestions();
+        }
+
+        function updateProgress() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const total = quizQuestions.length;
+            const percentage = Math.round((answeredCount / total) * 100);
+
+            document.getElementById('answeredCount').textContent = answeredCount;
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+
+            const remaining = total - answeredCount;
+            const hintEl = document.getElementById('unansweredHint');
+            if (remaining === 0) {
+                hintEl.textContent = 'អស្ចារ្យ! អ្នកបានឆ្លើយគ្រប់ ១៧ សំណួររួចរាល់ហើយ។ ចុចប៊ូតុងខាងស្តាំដើម្បីបញ្ជូន។';
+                hintEl.className = 'text-xs sm:text-sm text-emerald-600 font-semibold mt-0.5';
+            } else {
+                hintEl.textContent = `នៅសល់ ${remaining} សំណួរទៀតដែលមិនទាន់បានជ្រើសរើសចម្លើយ។`;
+                hintEl.className = 'text-xs sm:text-sm text-slate-500 mt-0.5';
+            }
+        }
+
+        // =========================================================================
+        // 5. COUNTDOWN TIMER (45 MINUTES)
+        // =========================================================================
+        function startTimer() {
+            startTimeStamp = Date.now();
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (isSubmitted) {
+                    clearInterval(timerInterval);
+                    return;
+                }
+                timeRemaining--;
+                if (timeRemaining <= 0) {
+                    timeRemaining = 0;
+                    updateTimerDisplay();
+                    clearInterval(timerInterval);
+                    autoSubmitOnTimeout();
+                    return;
+                }
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeRemaining / 60);
+            const secs = timeRemaining % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const timerEl = document.getElementById('timerDisplay');
+            timerEl.textContent = formatted;
+
+            if (timeRemaining <= 300) { // Last 5 minutes warning
+                timerEl.className = 'font-mono font-bold text-base sm:text-lg text-red-400 animate-pulse leading-none';
+            } else {
+                timerEl.className = 'font-mono font-bold text-base sm:text-lg text-gold-400 leading-none';
+            }
+        }
+
+        function getFormattedTimeTaken() {
+            const elapsedSeconds = Math.max(1, TOTAL_TIME_SECONDS - timeRemaining);
+            const mins = Math.floor(elapsedSeconds / 60);
+            const secs = elapsedSeconds % 60;
+            return `${String(mins).padStart(2, '0')} នាទី ${String(secs).padStart(2, '0')} វិនាទី`;
+        }
+
+        function autoSubmitOnTimeout() {
+            showAlert('warning', 'អស់រយៈពេល ៤៥ នាទីហើយ! ប្រព័ន្ធកំពុងបញ្ជូនចម្លើយរបស់អ្នកដោយស្វ័យប្រវត្តិ...');
+            finalizeSubmission(true);
+        }
+
+        // =========================================================================
+        // 6. VALIDATION, GRADING & SILENT SUBMISSION TO GOOGLE SHEETS
+        // =========================================================================
+        function getKhmerGrade(score) {
+            if (score >= 16) return 'ល្អណាស់ (Excellent)';
+            if (score >= 14) return 'ល្អ (Very Good)';
+            if (score >= 11) return 'ល្អបង្គួរ (Good)';
+            if (score >= 9) return 'មធ្យម (Average)';
+            return 'ធ្លាក់ (Fail)';
+        }
+
+        function submitQuiz() {
+            if (isSubmitted) return;
+
+            // 1. Validate Student Information
+            const studentName = document.getElementById('studentName').value.trim();
+            const genderEl = document.querySelector('input[name="gender"]:checked');
+            const studentShift = document.getElementById('studentShift').value;
+
+            if (!studentName || !genderEl || !studentShift) {
+                showAlert('error', 'សូមបំពេញព័ត៌មានសិក្ខាកាមឱ្យបានគ្រប់ជ្រុងជ្រោយ (ឈ្មោះពេញ, ភេទ, និងវេនសិក្សា) មុនពេលបញ្ជូន!');
+                document.getElementById('studentInfoSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            // 2. Check if there are unanswered questions
+            const answeredCount = Object.keys(userAnswers).length;
+            if (answeredCount < quizQuestions.length) {
+                const missing = quizQuestions.length - answeredCount;
+                openModal(
+                    'បញ្ជាក់ការបញ្ជូនចម្លើយ (Confirm Submission)',
+                    `<p class="text-slate-700 leading-relaxed">អ្នកមិនទាន់បានឆ្លើយសំណួរចំនួន <b class="text-red-600">${missing} សំណួរ</b> នៅឡើយទេ (បានឆ្លើយ ${answeredCount}/17)។</p>
+                     <p class="text-slate-600">តើអ្នកពិតជាចង់បញ្ជូនចម្លើយឥឡូវនេះមែនទេ? សំណួរដែលមិនបានឆ្លើយនឹងទទួលបាន ០%។</p>`,
+                    `<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 font-medium text-xs hover:bg-slate-100">ត្រឡប់ទៅពិនិត្យវិញ</button>
+                     <button type="button" onclick="closeModal(); finalizeSubmission(false);" class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-500">បាទ/ចាស បញ្ជូនឥឡូវនេះ</button>`
+                );
+                return;
+            }
+
+            finalizeSubmission(false);
+        }
+
+        async function finalizeSubmission(isAuto) {
+            isSubmitted = true;
+            clearInterval(timerInterval);
+
+            // Loading state on button
+            const submitBtn = document.getElementById('submitBtn');
+            const submitBtnText = document.getElementById('submitBtnText');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+            submitBtnText.textContent = 'កំពុងគណនា និងបញ្ជូនទិន្នន័យ...';
+
+            // Gather Student Info (fallback for auto-timeout if empty)
+            const studentName = document.getElementById('studentName').value.trim() || 'មិនបានបញ្ជាក់ឈ្មោះ (Auto-Submit)';
+            const genderEl = document.querySelector('input[name="gender"]:checked');
+            const gender = genderEl ? genderEl.value : 'មិនបានបញ្ជាក់';
+            const shift = document.getElementById('studentShift').value || 'មិនបានបញ្ជាក់';
+
+            // Lock Student Info inputs
+            document.querySelectorAll('#studentInfoSection input, #studentInfoSection select').forEach(el => {
+                el.disabled = true;
+            });
+
+            // Calculate Score & Answers Summary
+            let score = 0;
+            const summaryParts = [];
+
+            quizQuestions.forEach(q => {
+                const chosenIdx = userAnswers[q.id];
+                const chosenLetter = chosenIdx !== undefined ? optionLetters[chosenIdx] : '-';
+                const correctLetter = optionLetters[q.correct];
+                if (chosenIdx === q.correct) {
+                    score++;
+                    summaryParts.push(`Q${q.id}:${chosenLetter}(✓)`);
+                } else {
+                    summaryParts.push(`Q${q.id}:${chosenLetter}[${correctLetter}]`);
+                }
+            });
+
+            const totalPoints = quizQuestions.length;
+            const percentageVal = ((score / totalPoints) * 100).toFixed(1) + '%';
+            const grade = getKhmerGrade(score);
+            const timeTaken = getFormattedTimeTaken();
+            const timestamp = new Date().toLocaleString('en-GB', { hour12: false });
+
+            const payload = {
+                timestamp: timestamp,
+                studentName: studentName,
+                gender: gender,
+                shift: shift,
+                score: score,
+                totalPoints: totalPoints,
+                percentage: percentageVal,
+                grade: grade,
+                timeTaken: timeTaken,
+                answersSummary: summaryParts.join(', ')
+            };
+
+            // Populate Result Card (Prominent Percentage + Secondary Raw Score)
+            document.getElementById('resStudentName').textContent = studentName;
+            document.getElementById('resStudentMeta').textContent = `ភេទ៖ ${gender} • វេនសិក្សា៖ ${shift}`;
+            document.getElementById('resPercentage').textContent = percentageVal;
+            document.getElementById('resScore').textContent = `(${score} / ${totalPoints} ពិន្ទុ)`;
+            document.getElementById('resGrade').textContent = grade;
+            document.getElementById('resTimeTaken').textContent = timeTaken;
+
+            // Show Result Section & Re-render questions in Review Mode
+            const resultSection = document.getElementById('resultSection');
+            resultSection.classList.remove('hidden');
+            document.getElementById('submitContainer').classList.add('hidden');
+            renderQuestions();
+
+            // Silently send to Google Sheets via hardcoded GOOGLE_SCRIPT_URL
+            const scriptUrl = (GOOGLE_SCRIPT_URL || '').trim();
+            const syncBadge = document.getElementById('syncBadge');
+
+            if (scriptUrl && scriptUrl !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+                syncBadge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-ping"></span><span>កំពុងរក្សាទុកពិន្ទុទៅកាន់ប្រព័ន្ធ...</span>`;
+                try {
+                    await fetch(scriptUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    syncBadge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-emerald-950/90 border border-emerald-500/50 text-emerald-300';
+                    syncBadge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span>បានរក្សាទុកលទ្ធផលតេស្តដោយជោគជ័យ!</span>`;
+                } catch (err) {
+                    syncBadge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-red-950/90 border border-red-500/50 text-red-300';
+                    syncBadge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-red-400"></span><span>មិនអាចបញ្ជូនទិន្នន័យបានទេ (សូមពិនិត្យអ៊ីនធឺណិត)</span>`;
+                }
+            } else {
+                syncBadge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-emerald-950/80 border border-emerald-500/40 text-emerald-300';
+                syncBadge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span>បានគណនាលទ្ធផលរួចរាល់!</span>`;
+            }
+
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function scrollToReview() {
+            document.getElementById('questionsContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function confirmResetQuiz() {
+            openModal(
+                'ធ្វើតេស្តម្តងទៀត (Retake Quiz)',
+                `<p class="text-slate-700">តើអ្នកចង់ចាប់ផ្តើមធ្វើតេស្តសាជាថ្មីមែនទេ? ចម្លើយដែលបានជ្រើសរើសទាំងអស់នឹងត្រូវបានសម្អាត ហើយម៉ោងនឹងចាប់ផ្តើមរាប់ពី ៤៥:០០ ឡើងវិញ។</p>`,
+                `<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 font-medium text-xs hover:bg-slate-100">បោះបង់</button>
+                 <button type="button" onclick="closeModal(); resetQuiz();" class="px-4 py-2 rounded-lg bg-navy-900 text-white font-bold text-xs hover:bg-navy-800">ចាប់ផ្តើមឡើងវិញ</button>`
+            );
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            isSubmitted = false;
+            timeRemaining = TOTAL_TIME_SECONDS;
+
+            // Re-enable Student Info inputs
+            document.querySelectorAll('#studentInfoSection input, #studentInfoSection select').forEach(el => {
+                el.disabled = false;
+            });
+
+            // Reset UI sections
+            document.getElementById('resultSection').classList.add('hidden');
+            document.getElementById('submitContainer').classList.remove('hidden');
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+            document.getElementById('submitBtnText').textContent = 'បញ្ជូនចម្លើយ (Submit Quiz)';
+
+            hideAlert();
+            updateProgress();
+            updateTimerDisplay();
+            renderQuestions();
+            startTimer();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 7. CUSTOM ALERT & MODAL HELPERS (No native alert/confirm)
+        // =========================================================================
+        function showAlert(type, message) {
+            const banner = document.getElementById('alertBanner');
+            const icon = document.getElementById('alertIcon');
+            const msgEl = document.getElementById('alertMessage');
+
+            banner.classList.remove('hidden', 'bg-red-50', 'border-red-300', 'text-red-800', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-800', 'bg-amber-50', 'border-amber-300', 'text-amber-800');
+
+            if (type === 'error') {
+                banner.classList.add('bg-red-50', 'border-red-300', 'text-red-800');
+                icon.innerHTML = `<svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            } else if (type === 'success') {
+                banner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800');
+                icon.innerHTML = `<svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            } else {
+                banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-800');
+                icon.innerHTML = `<svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
+            }
+
+            msgEl.textContent = message;
+        }
+
+        function hideAlert() {
+            document.getElementById('alertBanner').classList.add('hidden');
+        }
+
+        function openModal(title, bodyHtml, footerHtml) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = bodyHtml;
+            document.getElementById('modalFooter').innerHTML = footerHtml;
+            document.getElementById('customModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
